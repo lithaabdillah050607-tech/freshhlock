@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshLock - Fresh Storage & Smart Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <header class="bg-blue-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="bg-blue-600 p-2.5 rounded-xl text-white shadow-inner flex items-center justify-center relative">
+                    <i class="fa-solid fa-warehouse text-2xl"></i>
+                    <i class="fa-solid fa-snowflake text-[10px] absolute bottom-1 right-1 text-blue-200 animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-wider block">FreshLock</span>
+                    <span class="text-xs text-blue-300 block -mt-1">Fresh Storage & Smart Delivery</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex space-x-1 font-medium">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-lg transition text-blue-200 hover:text-white hover:bg-blue-800">Beranda</button>
+                <button onclick="switchTab('toko')" id="nav-toko" class="nav-btn px-3 py-2 rounded-lg transition text-blue-200 hover:text-white hover:bg-blue-800">Toko Segar</button>
+                <button onclick="switchTab('layanan')" id="nav-layanan" class="nav-btn px-3 py-2 rounded-lg transition text-blue-200 hover:text-white hover:bg-blue-800">Layanan</button>
+                <button onclick="switchTab('penyimpanan')" id="nav-penyimpanan" class="nav-btn px-3 py-2 rounded-lg transition text-blue-200 hover:text-white hover:bg-blue-800">Penyimpanan Gudang</button>
+                <button onclick="switchTab('tentang')" id="nav-tentang" class="nav-btn px-3 py-2 rounded-lg transition text-blue-200 hover:text-white hover:bg-blue-800">Tentang Kami</button>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="openCartModal()" class="relative bg-blue-800 hover:bg-blue-700 p-2.5 rounded-full transition cursor-pointer shadow-md border border-blue-700">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-amber-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <button class="md:hidden text-white focus:outline-none" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-950 border-t border-blue-800 px-4 py-2 space-y-1">
+            <button onclick="switchTab('beranda'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-blue-200 hover:bg-blue-900 rounded">Beranda</button>
+            <button onclick="switchTab('toko'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-blue-200 hover:bg-blue-900 rounded">Toko Segar</button>
+            <button onclick="switchTab('layanan'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-blue-200 hover:bg-blue-900 rounded">Layanan</button>
+            <button onclick="switchTab('penyimpanan'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-blue-200 hover:bg-blue-900 rounded">Penyimpanan Gudang</button>
+            <button onclick="switchTab('tentang'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-blue-200 hover:bg-blue-900 rounded">Tentang Kami</button>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-7xl">
+
+        <section id="tab-beranda" class="tab-content active space-y-12">
+            <div class="relative bg-blue-900 rounded-3xl text-white shadow-xl overflow-hidden min-h-[380px] flex items-center">
+                <div class="absolute inset-0 z-0 opacity-50 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200');"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-900/80 to-transparent z-10"></div>
+                
+                <div class="relative z-20 max-w-2xl p-8 md:p-12 space-y-5">
+                    <span class="bg-amber-500 text-slate-900 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase shadow">Pusat Distribusi Cold Storage</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">“Fresh Goods, Safe Storage”</h1>
+                    <p class="text-blue-100 text-sm md:text-base leading-relaxed">
+                        FreshLock mengintegrasikan penyimpanan cold storage modern dengan sistem distribusi kilat. Membantu menjaga stabilitas rantai pasok pedagang lokal agar komoditas tetap prima hingga ke tangan konsumen.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab('toko')" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer">Buka Toko Segar</button>
+                        <button onclick="switchTab('penyimpanan')" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl shadow-md border border-blue-400/30 transition cursor-pointer">Sistem Gudang Dingin</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800"><i class="fa-solid fa-bolt text-amber-500 mr-2"></i>Promo Diskon Spesial</h2>
+                        <p class="text-slate-500 text-xs">Penawaran harga komoditas termurah hari ini.</p>
+                    </div>
+                    <button onclick="switchTab('toko')" class="text-xs text-blue-600 font-bold hover:underline">Lihat Semua Komoditas →</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex flex-col justify-between relative">
+                        <span class="absolute top-2 left-2 bg-rose-500 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-lg z-10">Diskon 20%</span>
+                        <img src="https://image1ws.indotrading.com/s3/productimages/webp/co268847/p1381738/w600-h600/143038ef-b987-49d3-aad9-d630e549c281.jpg" alt="Daging Sapi" class="w-full h-28 object-cover rounded-xl mb-2">
+                        <div class="space-y-1">
+                            <span class="text-[9px] text-rose-600 font-bold uppercase">Daging Sapi</span>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm truncate">Daging Sapi Lokal Segar</h4>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-blue-700">Rp104.000</span>
+                                <span class="text-[10px] text-slate-400 line-through">Rp130.000</span>
+                            </div>
+                        </div>
+                        <button onclick="addToCart(42)" class="w-full mt-3 bg-blue-900 hover:bg-blue-800 text-white py-1.5 rounded-lg text-[10px] font-bold transition">+ Keranjang</button>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex flex-col justify-between relative">
+                        <span class="absolute top-2 left-2 bg-rose-500 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-lg z-10">Diskon 15%</span>
+                        <img src="https://jangkausayur.com/cdn/shop/products/crm_580x.jpg?v=1680442331" alt="Cabai Rawit" class="w-full h-28 object-cover rounded-xl mb-2">
+                        <div class="space-y-1">
+                            <span class="text-[9px] text-rose-600 font-bold uppercase">Cabai Pedas</span>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm truncate">Cabai Rawit Merah</h4>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-blue-700">Rp61.200</span>
+                                <span class="text-[10px] text-slate-400 line-through">Rp72.000</span>
+                            </div>
+                        </div>
+                        <button onclick="addToCart(10)" class="w-full mt-3 bg-blue-900 hover:bg-blue-800 text-white py-1.5 rounded-lg text-[10px] font-bold transition">+ Keranjang</button>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex flex-col justify-between relative">
+                        <span class="absolute top-2 left-2 bg-rose-500 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-lg z-10">Diskon 10%</span>
+                        <img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/049852d1-926e-4527-b521-a6db45cf4ff5_IMG_20201217_095437_617.jpg" alt="Stroberi" class="w-full h-28 object-cover rounded-xl mb-2">
+                        <div class="space-y-1">
+                            <span class="text-[9px] text-rose-600 font-bold uppercase">Buah Segar</span>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm truncate">Stroberi Ciwidey Pack</h4>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-blue-700">Rp22.500</span>
+                                <span class="text-[10px] text-slate-400 line-through">Rp25.000</span>
+                            </div>
+                        </div>
+                        <button onclick="addToCart(40)" class="w-full mt-3 bg-blue-900 hover:bg-blue-800 text-white py-1.5 rounded-lg text-[10px] font-bold transition">+ Keranjang</button>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex flex-col justify-between relative">
+                        <span class="absolute top-2 left-2 bg-rose-500 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-lg z-10">Diskon 25%</span>
+                        <img src="https://www.shutterstock.com/shutterstock/photos/2087099593/display_1500/stock-photo-fresh-banjar-mackerel-fish-or-ikan-kembung-banjar-displayed-on-ice-in-a-local-supermarket-2087099593.jpg" alt="Ikan Kembung" class="w-full h-28 object-cover rounded-xl mb-2">
+                        <div class="space-y-1">
+                            <span class="text-[9px] text-rose-600 font-bold uppercase">Ikan Laut</span>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm truncate">Ikan Kembung Banjar</h4>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-blue-700">Rp31.500</span>
+                                <span class="text-[10px] text-slate-400 line-through">Rp42.000</span>
+                            </div>
+                        </div>
+                        <button onclick="addToCart(44)" class="w-full mt-3 bg-blue-900 hover:bg-blue-800 text-white py-1.5 rounded-lg text-[10px] font-bold transition">+ Keranjang</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base"><i class="fa-solid fa-chart-area text-blue-600 mr-2"></i>Grafik Monitor Fluktuasi Harga Toko Terkini</h3>
+                    <p class="text-slate-500 text-xs">Data perkembangan harga rata-rata komoditas pasar dalam minggu ini.</p>
+                </div>
+                <div class="w-full max-h-[320px] relative">
+                    <canvas id="marketChart" class="w-full h-full"></canvas>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="text-center max-w-xl mx-auto">
+                    <h2 class="text-xl font-bold text-slate-800">Keunggulan Utama Ekosistem FreshLock</h2>
+                    <p class="text-slate-500 text-xs mt-1">Solusi rantai pasok modern bagi komoditas basah daerah dan nasional.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100 hover:shadow-md transition space-y-3">
+                        <div class="bg-blue-100 text-blue-700 w-11 h-11 rounded-xl flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-snowflake"></i></div>
+                        <h3 class="font-bold text-slate-800 text-base">Penyimpanan Cold Storage</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">Mempermudah pedagang menyetok persediaan sayur, buah, daging, ayam, dan ikan di dalam suhu terkendali agar terhindar dari busuk.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100 hover:shadow-md transition space-y-3">
+                        <div class="bg-amber-100 text-amber-700 w-11 h-11 rounded-xl flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        <h3 class="font-bold text-slate-800 text-base">Kurir Lokal Fleksibel</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">Pilihan pengiriman beragam disesuaikan dengan volume muatan, mulai dari Becak Barang, Pick Up Mandiri, hingga Delivery instan.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100 hover:shadow-md transition space-y-3">
+                        <div class="bg-emerald-100 text-emerald-700 w-11 h-11 rounded-xl flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="font-bold text-slate-800 text-base">Transaksi Aman Terintegrasi</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">Pembayaran lewat scan kode QRIS standar nasional, E-Wallet instan, Transfer Antar Bank, maupun bayar tunai (COD).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-toko" class="tab-content space-y-6">
+            <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="relative flex-grow max-w-xl">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" id="search-bar" onkeyup="filterProducts()" placeholder="Cari produk segar di FreshLock..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-500 text-slate-700 transition">
+                </div>
+                <div class="flex flex-wrap gap-2 overflow-x-auto">
+                    <button onclick="filterCategory('semua')" class="cat-btn bg-blue-600 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-xs transition">Semua Komoditas</button>
+                    <button onclick="filterCategory('sayur')" class="cat-btn bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold px-4 py-2 rounded-xl transition">Sayuran</button>
+                    <button onclick="filterCategory('buah')" class="cat-btn bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold px-4 py-2 rounded-xl transition">Buah-Buahan</button>
+                    <button onclick="filterCategory('protein')" class="cat-btn bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold px-4 py-2 rounded-xl transition">Daging, Ayam & Ikan</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+        </section>
+
+        <section id="tab-layanan" class="tab-content space-y-8">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-2xl font-bold text-slate-800">Layanan Ekosistem Terintegrasi</h2>
+                <p class="text-slate-500 text-xs">Fasilitas terbaik FreshLock untuk pengelolaan logistik pedagang.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="text-blue-600 text-3xl"><i class="fa-solid fa-warehouse"></i></div>
+                    <h3 class="font-bold text-slate-800 text-base">Sewa Cold Storage Massal</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Pedagang pasar tradisional dapat menyewa kluster atau kotak penyimpanan harian dengan suhu yang terjaga (2°C - 8°C). Menghindari kerugian akibat pembusukan komoditas sebelum terjual.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="text-amber-500 text-3xl"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3 class="font-bold text-slate-800 text-base">Distribusi Armada Terjadwal</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Pengantaran skala besar menggunakan pilihan Becak Barang lokal, mobil pick-up, hingga kurir instan sepeda motor yang dilengkapi boks pengaman suhu dingin.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="text-emerald-600 text-3xl"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3 class="font-bold text-slate-800 text-base">Monitoring Stok Real-Time</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Sistem pelacakan digital yang memantau sisa volume komoditas di dalam gudang secara langsung. Pedagang menerima pemberitahuan otomatis jika stok menipis atau mendekati ambang batas aman.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="text-indigo-600 text-3xl"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3 class="font-bold text-slate-800 text-base">Booking Gudang Online</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Kemudahan memesan ruang (slot) kompartemen pendingin jauh-jauh hari melalui aplikasi. Menjamin ketersediaan ruang simpan bagi pasokan komoditas impor maupun lokal yang baru dipanen.</p>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 shadow-xs space-y-3">
+                <h3 class="font-bold text-slate-800 text-base flex items-center"><i class="fa-solid fa-clock text-amber-600 mr-2"></i>🕒 Jadwal & Jam Operasional Pengiriman Barang</h3>
+                <p class="text-slate-600 text-xs leading-relaxed">Untuk menjaga kesegaran komoditas pangan, armada logistik pengiriman FreshLock beroperasi pada waktu berikut:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
+                    <div class="bg-white p-3 rounded-xl border border-amber-100">
+                        <span class="font-bold block text-blue-900">Sesi Pagi (Kebutuhan Pasar)</span>
+                        <p class="text-slate-500 mt-1">Pukul 04:00 WIB - 09:00 WIB</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-amber-100">
+                        <span class="font-bold block text-blue-900">Sesi Siang (Stok Tambahan)</span>
+                        <p class="text-slate-500 mt-1">Pukul 11:00 WIB - 15:00 WIB</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-amber-100">
+                        <span class="font-bold block text-blue-900">Sesi Malam (Restock Gudang)</span>
+                        <p class="text-slate-500 mt-1">Pukul 19:00 WIB - 22:00 WIB</p>
+                    </div>
+                </div>
+                <p class="text-[10px] text-amber-700 font-medium italic mt-2">*Pemesanan di luar jam operasional akan masuk ke antrean pengiriman sesi berikutnya.</p>
+            </div>
+        </section>
+
+        <section id="tab-penyimpanan" class="tab-content space-y-8">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-2xl font-bold text-slate-800">Menu Penyimpanan Gudang</h2>
+                <p class="text-slate-500 text-xs">Sistem monitoring cold storage interaktif pelaporan dosen penilai.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-5 rounded-2xl text-white shadow-md relative overflow-hidden">
+                    <div class="absolute right-3 top-3 opacity-20 text-2xl"><i class="fa-solid fa-snowflake"></i></div>
+                    <span class="text-[10px] text-blue-100 block font-bold uppercase tracking-wider">🧊 Cold Storage</span>
+                    <span class="text-xl font-extrabold block mt-2">Suhu: 5°C</span>
+                    <span class="text-[10px] mt-2 block bg-blue-800/50 px-2 py-0.5 rounded w-max">Kapasitas: 80%</span>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs relative overflow-hidden">
+                    <div class="absolute right-3 top-3 text-blue-100 text-2xl"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">📦 Barang Tersimpan</span>
+                    <span class="text-xl font-extrabold text-slate-800 block mt-2">1.250 kg</span>
+                    <span class="text-[10px] text-emerald-600 block mt-1 font-medium"><i class="fa-solid fa-arrow-trend-up mr-0.5"></i>+150 kg hari ini</span>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs relative overflow-hidden">
+                    <div class="absolute right-3 top-3 text-blue-100 text-2xl"><i class="fa-solid fa-shop"></i></div>
+                    <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">🏪 Pedagang Aktif</span>
+                    <span class="text-xl font-extrabold text-slate-800 block mt-2">32 Orang</span>
+                    <span class="text-[10px] text-slate-500 block mt-1">Rak kompartemen teratur</span>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs border-l-4 border-l-rose-500 relative overflow-hidden">
+                    <div class="absolute right-3 top-3 text-rose-100 text-2xl"><i class="fa-solid fa-triangle-exclamation text-rose-500"></i></div>
+                    <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">⚠️ Hampir Kedaluwarsa</span>
+                    <span class="text-xl font-extrabold text-rose-600 block mt-2">8 Produk</span>
+                    <span class="text-[10px] text-rose-500 block mt-1 font-bold">Butuh Tindakan Cepat</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center"><i class="fa-solid fa-shield-halved text-blue-600 mr-2"></i>⚠️ Kebijakan Batas Waktu Penyimpanan Barang (Maksimal Sewa)</h3>
+                <p class="text-slate-500 text-xs">Untuk menjaga higienitas kompartemen bersama, berikut regulasi batas maksimal durasi penitipan komoditas pangan:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs">
+                        <span class="font-bold text-slate-700 block">🥬 Sayuran Hijau</span>
+                        <p class="text-slate-400 text-[11px] mt-0.5">Maksimal: <strong class="text-rose-600">3 Hari</strong></p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs">
+                        <span class="font-bold text-slate-700 block">🍎 Buah-Buahan</span>
+                        <p class="text-slate-400 text-[11px] mt-0.5">Maksimal: <strong class="text-rose-600">14 Hari</strong></p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs">
+                        <span class="font-bold text-slate-700 block">🥩 Daging & Unggas</span>
+                        <p class="text-slate-400 text-[11px] mt-0.5">Maksimal: <strong class="text-rose-600">7 Hari</strong></p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs">
+                        <span class="font-bold text-slate-700 block">🌶️ Rempah & Cabai</span>
+                        <p class="text-slate-400 text-[11px] mt-0.5">Maksimal: <strong class="text-rose-600">10 Hari</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs lg:col-span-2 space-y-4">
+                    <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2"><i class="fa-solid fa-clipboard-list text-blue-600 mr-2"></i>🏪 Titip Produk Baru Pedagang</h3>
+                    <form onsubmit="handleFormTitip(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nama Pedagang</label>
+                            <input type="text" id="titip-nama" required placeholder="Nama lengkap pedagang..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nama Produk</label>
+                            <input type="text" id="titip-produk" required placeholder="Contoh: Cabai Merah..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Berat Komoditas (Kg)</label>
+                            <input type="number" id="titip-berat" required placeholder="Contoh: 35" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Lama Penyimpanan (Hari)</label>
+                            <input type="number" id="titip-lama" required placeholder="Maksimal sewa slot..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                        </div>
+                        <button type="submit" class="sm:col-span-2 w-full bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">Simpan Ke Sistem Cold Storage</button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                    <h3 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2"><i class="fa-solid fa-bell text-amber-500 mr-2"></i>🔔 Notifikasi Otomatis</h3>
+                    <div class="space-y-2 max-h-[200px] overflow-y-auto">
+                        <div class="bg-rose-50 p-2.5 border border-rose-100 rounded-xl text-[11px] text-rose-800 font-medium">“Bayam milik Pak Budi tersisa 1 hari.”</div>
+                        <div class="bg-amber-50 p-2.5 border border-amber-100 rounded-xl text-[11px] text-amber-800 font-medium">“Stroberi milik Bu Sari segera dijual.”</div>
+                        <div class="bg-blue-50 p-2.5 border border-blue-100 rounded-xl text-[11px] text-blue-800 font-medium">“Rak Logistik Blok A3 sudah penuh.”</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                    <h3 class="font-bold text-slate-800 text-xs sm:text-sm"><i class="fa-solid fa-desktop text-slate-500 mr-2"></i>🧊 Monitoring Penyimpanan</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-400 font-bold uppercase border-b border-slate-100">
+                                    <th class="py-2 px-3">Produk</th>
+                                    <th class="py-2 px-3">Stok</th>
+                                    <th class="py-2 px-3">Sisa Hari</th>
+                                    <th class="py-2 px-3 text-center">Status Urgent</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-monitoring">
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-2 px-3 font-semibold">Stroberi</td>
+                                    <td class="py-2 px-3 text-slate-500">20 kg</td>
+                                    <td class="py-2 px-3 text-amber-600 font-bold">2 hari</td>
+                                    <td class="py-2 px-3 text-center text-base">🔴</td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-2 px-3 font-semibold">Paprika</td>
+                                    <td class="py-2 px-3 text-slate-500">50 kg</td>
+                                    <td class="py-2 px-3 text-slate-500">8 hari</td>
+                                    <td class="py-2 px-3 text-center text-base">🟢</td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-2 px-3 font-semibold">Bayam</td>
+                                    <td class="py-2 px-3 text-slate-500">15 kg</td>
+                                    <td class="py-2 px-3 text-rose-600 font-bold">1 hari</td>
+                                    <td class="py-2 px-3 text-center text-base">🔴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                    <h3 class="font-bold text-slate-800 text-xs sm:text-sm"><i class="fa-solid fa-chart-line text-slate-500 mr-2"></i>📈 Analisis Harga Pasar Terkini</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-400 font-bold uppercase border-b border-slate-100">
+                                    <th class="py-2 px-3">Produk</th>
+                                    <th class="py-2 px-3">Harga Hari Ini</th>
+                                    <th class="py-2 px-3 text-center">Trend Komoditas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-2 px-3 font-semibold">Cabai Rawit</td>
+                                    <td class="py-2 px-3 text-slate-600">Rp70.000 / kg</td>
+                                    <td class="py-2 px-3 text-center text-sm">⬆️ <span class="text-[9px] font-bold text-rose-500">Naik</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-2 px-3 font-semibold">Bawang Merah</td>
+                                    <td class="py-2 px-3 text-slate-600">Rp50.000 / kg</td>
+                                    <td class="py-2 px-3 text-center text-sm">⬇️ <span class="text-[9px] font-bold text-emerald-500">Turun</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-100">
+                                    <td class="py-2 px-3 font-semibold">Tomat</td>
+                                    <td class="py-2 px-3 text-slate-600">Rp15.000 / kg</td>
+                                    <td class="py-2 px-3 text-center text-sm">⬆️ <span class="text-[9px] font-bold text-rose-500">Naik</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-tentang" class="tab-content max-w-3xl mx-auto">
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+                <div class="text-center pb-4 border-b border-slate-100">
+                    <h2 class="text-2xl font-bold text-slate-800">Profil Singkat FreshLock</h2>
+                    <p class="text-slate-400 text-xs mt-1">Slogan Resmi: “Fresh Goods, Safe Storage”</p>
+                </div>
+                <div class="space-y-4 text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    <p>
+                        <strong>Tujuan Utama:</strong> FreshLock bertindak sebagai mediator logistik digital yang mempermudah interaksi jual beli, manajemen slot cold storage sewa massal, serta distribusi armada antar komoditas pangan lokal Indonesia secara instan dan higienis.
+                    </p>
+                </div>
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl">
+                    <div class="text-center sm:text-left">
+                        <h4 class="font-bold text-slate-700 text-xs">Ada Pertanyaan Seputar Sistem Aplikasi?</h4>
+                        <p class="text-slate-400 text-[11px]">Hubungi Helpdesk Operasional FreshLock 24 Jam.</p>
+                    </div>
+                    <a href="https://wa.me/62819881499?text=Halo%20FreshLock,%20saya%20tertarik%20dengan%20layanan%20Cold%20Storage" target="_blank" class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Hubungi via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-4 text-center text-[10px] mt-auto">
+        &copy; 2026 FreshLock App - Fresh Storage & Smart Delivery. All Rights Reserved.
+    </footer>
+
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl relative">
+            <button onclick="closeCartModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+
+            <h3 class="text-base font-bold text-slate-800 flex items-center space-x-2"><i class="fa-solid fa-basket-shopping text-blue-600"></i> <span>Keranjang Checkout Anda</span></h3>
+            
+            <div id="cart-items-list" class="space-y-2 max-h-[140px] overflow-y-auto border-b border-slate-100 pb-3"></div>
+
+            <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-xl text-xs font-bold">
+                <span class="text-slate-500">Subtotal Belanja:</span>
+                <span id="cart-subtotal" class="text-blue-700 font-extrabold text-sm">Rp0</span>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Pilih Metode Pembayaran (Klik Item)</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <div onclick="selectPayment('qris', this)" class="pay-option border border-slate-200 rounded-xl p-2 flex items-center space-x-2 cursor-pointer hover:border-blue-500 transition">
+                        <div class="text-blue-600 text-xs"><i class="fa-solid fa-qrcode"></i></div>
+                        <span class="text-xs font-bold text-slate-700">QRIS Digital</span>
+                    </div>
+                    <div onclick="selectPayment('transfer', this)" class="pay-option border border-slate-200 rounded-xl p-2 flex items-center space-x-2 cursor-pointer hover:border-blue-500 transition">
+                        <div class="text-indigo-600 text-xs"><i class="fa-solid fa-building-columns"></i></div>
+                        <span class="text-xs font-bold text-slate-700">Transfer Bank</span>
+                    </div>
+                    <div onclick="selectPayment('wallet', this)" class="pay-option border border-slate-200 rounded-xl p-2 flex items-center space-x-2 cursor-pointer hover:border-blue-500 transition">
+                        <div class="text-amber-500 text-xs"><i class="fa-solid fa-wallet"></i></div>
+                        <span class="text-xs font-bold text-slate-700">E-Wallet</span>
+                    </div>
+                    <div onclick="selectPayment('cod', this)" class="pay-option border border-slate-200 rounded-xl p-2 flex items-center space-x-2 cursor-pointer hover:border-blue-500 transition">
+                        <div class="text-emerald-600 text-xs"><i class="fa-solid fa-money-bill-wave"></i></div>
+                        <span class="text-xs font-bold text-slate-700">Cash / COD</span>
+                    </div>
+                </div>
+                <input type="hidden" id="selected-payment-method" value="">
+            </div>
+
+            <div class="space-y-1">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Pilih Estimasi Pengiriman</label>
+                <select id="checkout-estimation" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 text-slate-700 font-medium">
+                    <option value="Kilat Ekspres (30 Menit Sampai)">⚡ Kilat Ekspres (30 Menit) [+Rp15.000]</option>
+                    <option value="Reguler Segar (1-2 Jam Sampai)" selected>🚗 Reguler Segar (1-2 Jam) [+Rp8.000]</option>
+                    <option value="Sesi Pagi Besok (Jam 06:00 Pagi)">🌅 Sesi Pagi Besok (Jam 06:00 Pagi)</option>
+                    <option value="Sesi Sore Besok (Jam 16:00 Sore)">🌇 Sesi Sore Besok (Jam 16:00 Sore)</option>
+                </select>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-100">
+                <label class="block text-[10px] font-bold text-slate-400 uppercase">Informasi Lokasi & Logistik Kurir</label>
+                <input type="text" id="checkout-address" placeholder="Tulis letak alamat pengiriman lengkap..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-blue-500 text-slate-700">
+                <input type="text" id="checkout-phone" placeholder="Nomor handphone pelanggan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-blue-500 text-slate-700">
+                
+                <div class="grid grid-cols-3 gap-2 pt-1 text-[10px] font-bold text-center">
+                    <label class="border border-slate-200 rounded-xl p-1.5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="shipping_opt" value="Becak Barang" checked class="mb-0.5"><span>Becak Barang</span>
+                    </label>
+                    <label class="border border-slate-200 rounded-xl p-1.5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="shipping_opt" value="Pick Up" class="mb-0.5"><span>Pick Up</span>
+                    </label>
+                    <label class="border border-slate-200 rounded-xl p-1.5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="shipping_opt" value="Delivery" class="mb-0.5"><span>Delivery</span>
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="submitFinalCheckout()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-xs py-2.5 rounded-xl shadow transition cursor-pointer">Konfirmasi Pesanan Selesai</button>
+        </div>
+    </div>
+
+    <script>
+        const productsData = [
+            { id: 1, name: "Paprika Hijau Fresh", price: 35000, category: "sayur", weight: "250 gram", type: "Sayur Premium", exp: "5 Hari", pkg: "Plastik Wrap", img: "https://storage.googleapis.com/paxelmarket_v3_bucket/2024/09/22/UP2ENOFBLG3L99PM.jpg" },
+            { id: 2, name: "Paprika Merah Fresh", price: 38000, category: "sayur", weight: "250 gram", type: "Sayur Premium", exp: "5 Hari", pkg: "Plastik Wrap", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ99wERjXk5QM3S-LtYlQFXhV03DT31-fMZOw&s" },
+            { id: 3, name: "Paprika Kuning Fresh", price: 40000, category: "sayur", weight: "250 gram", type: "Sayur Premium", exp: "5 Hari", pkg: "Plastik Wrap", img: "https://betv.disway.id/upload/7baed640e08c5c7056833efdb23d7cbc.jpg" },
+            { id: 4, name: "Bawang Merah Bersih", price: 48000, category: "sayur", weight: "1 kg", type: "Rempah Dapur", exp: "30 Hari", pkg: "Jaring Mesh", img: "https://asset.kompas.com/crops/-m6UYl-h2tvkU2jP6uchpCfnsYI=/0x0:1000x667/1200x800/data/photo/2019/06/06/1393496124.jpg" },
+            { id: 5, name: "Bawang Putih Bersih", price: 42000, category: "sayur", weight: "1 kg", type: "Rempah Dapur", exp: "45 Hari", pkg: "Jaring Mesh", img: "https://awsimages.detik.net.id/community/media/visual/2023/06/26/harga-bawang-merah-putih-stabil-jelang-idul-adha-4_169.jpeg?w=1200" },
+            { id: 6, name: "Bawang Bombai", price: 28000, category: "sayur", weight: "1 kg", type: "Rempah", exp: "20 Hari", pkg: "Kantong Jaring", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwiF8RC0QUanXR5W3_hYtRzhgvRXgVtKgUOg&s" },
+            { id: 7, name: "Daun Prei Segar", price: 15000, category: "sayur", weight: "500 gram", type: "Sayur Daun", exp: "3 Hari", pkg: "Ikat Alami", img: "https://images.tokopedia.net/img/cache/700/VqbcmM/2021/8/13/e98974d9-ddb2-4fed-aba0-4595f8ca3332.jpg.webp" },
+            { id: 8, name: "Daun Sop (Seledri)", price: 12000, category: "sayur", weight: "250 gram", type: "Sayur Daun", exp: "3 Hari", pkg: "Plastik Porous", img: "https://homemadeindonesia.com/apihmi/images/datatoko/K482C9BDFA0_brg17527.jpg" },
+            { id: 9, name: "Cabai Merah Keriting", price: 55000, category: "sayur", weight: "1 kg", type: "Cabai", exp: "6 Hari", pkg: "Kotak Mika", img: "https://cilayang-cikeusal.desa.id/wp-content/uploads/2023/08/62bb1bb0b7595.jpg" },
+            { id: 10, name: "Cabai Rawit Merah", price: 72000, category: "sayur", weight: "1 kg", type: "Cabai Pedas", exp: "6 Hari", pkg: "Kotak Mika", img: "https://jangkausayur.com/cdn/shop/products/crm_580x.jpg?v=1680442331" },
+            { id: 11, name: "Tomat Merah Kebun", price: 15000, category: "sayur", weight: "1 kg", type: "Sayur Buah", exp: "7 Hari", pkg: "Mika Berlubang", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW9ONQQbDjnTLBPbL_X5AUDFgRFWS7F01m6g&s" },
+            { id: 12, name: "Timun Lokal Fresh", price: 10000, category: "sayur", weight: "1 kg", type: "Sayur", exp: "5 Hari", pkg: "Kantong Plastik", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOVmlLKDj96o08Kh55Ctr5jCBobCiJyJ8JSQ&s" },
+            { id: 13, name: "Wortel Berastagi", price: 16000, category: "sayur", weight: "1 kg", type: "Akar Umbi", exp: "12 Hari", pkg: "Plastik Segel", img: "https://mekarsari-cinangka.desa.id/wp-content/uploads/2023/08/613ebdf0665f6.jpg" },
+            { id: 14, name: "Kentang Dieng", price: 19000, category: "sayur", weight: "1 kg", type: "Umbi", exp: "25 Hari", pkg: "Karung Kecil", img: "https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/672bd3ab874444059fe8a7674aff73cf~.jpeg.webp" },
+            { id: 15, name: "Kubis / Kol Putih", price: 9000, category: "sayur", weight: "1 Bulat", type: "Sayur Daun", exp: "10 Hari", pkg: "Tanpa Plastik", img: "https://id-test-11.slatic.net/p/mdc/a10690cc350f26f337e0ee3a45c242c0.jpg" },
+            { id: 16, name: "Bayam Hijau Organik", price: 5000, category: "sayur", weight: "1 Ikat", type: "Sayur Daun", exp: "2 Hari", pkg: "Ikat Daun", img: "https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Pekanbaru/o/1741704207628-Sayur/hgbkgqgsfpkmg7m.jpeg" },
+            { id: 17, name: "Kangkung Air Segar", price: 4500, category: "sayur", weight: "1 Ikat", type: "Sayur Daun", exp: "2 Hari", pkg: "Ikat Tradisional", img: "https://pasarrakyatbali.com/cdn/shop/products/dau-006LO_750x.png?v=1588979859" },
+            { id: 18, name: "Sawi Hijau Caisim", price: 7000, category: "sayur", weight: "1 Ikat", type: "Sayur Daun", exp: "3 Hari", pkg: "Plastik Bening", img: "https://image-asset.parto.id/i/2y/c9a22b71e24840fc87f9d3fe609df3d2.jpg" },
+            { id: 19, name: "Buncis Muda Premium", price: 14000, category: "sayur", weight: "500 gram", type: "Polong", exp: "5 Hari", pkg: "Plastik Pack", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/96/MTA-181952501/no_brand_buncis_muda_full02_ee1e213d.jpg" },
+            { id: 20, name: "Kacang Panjang", price: 8000, category: "sayur", weight: "1 Ikat", type: "Polong", exp: "4 Hari", pkg: "Ikat Tali", img: "https://image-asset.parto.id/i/2y/8499c81c66030f03e298bd837b4085a5.jpg" },
+            { id: 21, name: "Brokoli Hijau Kapala", price: 28000, category: "sayur", weight: "500 gram", type: "Bunga Sayur", exp: "6 Hari", pkg: "Wrap Film", img: "https://niagatani.id/uploads/all/eu7v1K77SiS6uvw5qt3M7NqvhZzunuQXRu8ouTfR.jpg" },
+            { id: 22, name: "Kembang Kol Putih", price: 22000, category: "sayur", weight: "500 gram", type: "Bunga Sayur", exp: "6 Hari", pkg: "Kertas Kardus", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//99/MTA-61265943/no-brand_kembang-kol-segar-bunga-kol-segar-brokoli-putih-segar-500gr-_full01.jpg" },
+            { id: 23, name: "Jamur Tiram Putih", price: 16000, category: "sayur", weight: "500 gram", type: "Jamur", exp: "3 Hari", pkg: "Mika Pack", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt6A9L9YPfCKMucS6wHrJGMA4D3Y--hNigFQ&s" },
+            { id: 24, name: "Petai Papan Pilihan", price: 15000, category: "sayur", weight: "3 Papan", type: "Biji", exp: "14 Hari", pkg: "Ikat Alami", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/104/MTA-161699710/no_brands_petai_-_pete_-2_papan-_full01_85e2fb85.jpg" },
+            { id: 25, name: "Jengkol Tua Kulit", price: 32000, category: "sayur", weight: "1 kg", type: "Biji", exp: "20 Hari", pkg: "Karung Mesh", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/96/MTA-61574451/no-brand_jengkol-tua-super-500gr_full01.jpg" },
+            
+            { id: 26, name: "Alpukat Mentega", price: 30000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "6 Hari", pkg: "Kardus Sekat", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhy7JnxH9IJYW3M0uAu9dAm9C1pFhHDoXrpw&s" },
+            { id: 27, name: "Anggur Merah Manis", price: 65000, category: "buah", weight: "500 gram", type: "Buah Segar", exp: "7 Hari", pkg: "Mika Box", img: "https://nourishindonesia.com/image/cache/catalog/5235-900x900.jpg" },
+            { id: 28, name: "Apel Fuji Unggul", price: 45000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "15 Hari", pkg: "Jaring Busa", img: "https://niagatani.id/uploads/all/JwxXypUxeva91jeHb6eK1Yj6JHWOD7M3FPPcMKZn.jpg" },
+            { id: 29, name: "Jeruk Siam Madu", price: 26000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "10 Hari", pkg: "Kantong Jaring", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//98/MTA-21884741/premium_mart_jeruk_siam_madu_malang_jeruk_madu_malang_-1kg-_full01_c800i9lt.jpg" },
+            { id: 30, name: "Mangga Harum Manis", price: 32000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "5 Hari", pkg: "Kertas Foam", img: "https://asset.kompas.com/crops/OzKgNmb8n6GFox_Qf9q_p91vNjM=/0x0:1000x667/1200x800/data/photo/2022/06/13/62a6f23eb2369.jpg" },
+            { id: 31, name: "Manggis Ratu Lokal", price: 35000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "8 Hari", pkg: "Kantong Bolong", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYiZFi_C25WXcNlcgbc4vFdXSDP7OblSIf5w&s" },
+            { id: 32, name: "Melon Honey Globe", price: 28000, category: "buah", weight: "1 Bulat", type: "Buah Segar", exp: "12 Hari", pkg: "Jaring Pelindung", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScScACfPgHTcg9W-Ro1ASbF5oCqok7brfAOw&s" },
+            { id: 33, name: "Nanas Subang Manis", price: 15000, category: "buah", weight: "1 Buah", type: "Buah Segar", exp: "7 Hari", pkg: "Tanpa Bungkus", img: "https://girimu.com/wp-content/uploads/2023/02/nanas-madu-subang.jpg" },
+            { id: 34, name: "Pepaya California", price: 14000, category: "buah", weight: "1 Buah", type: "Buah Segar", exp: "5 Hari", pkg: "Kertas Pembungkus", img: "https://asset.kompas.com/crops/R1VofcQfoMLGOXjgLXjLRGdmo-k=/161x57:839x509/1200x800/data/photo/2022/06/03/6299dd49327d0.jpg" },
+            { id: 35, name: "Pisang Barangan", price: 22000, category: "buah", weight: "1 Sisir", type: "Buah Segar", exp: "4 Hari", pkg: "Gantungan Kardus", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsyIMPU5oT-rL2BUcb5F-FbzhJCsgo97qraQ&s" },
+            { id: 36, name: "Rambutan Binjai Manis", price: 18000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "4 Hari", pkg: "Ikat Daun", img: "https://asset.kompas.com/crops/amk4vwxZ3jlCQnI1qgtWvCCEoAI=/0x0:1920x1280/1200x800/data/photo/2023/02/07/63e2085358a50.jpg" },
+            { id: 37, name: "Salak Pondoh Sleman", price: 16000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "14 Hari", pkg: "Jaring Plastik", img: "https://www.zazatourjogja.com/wp-content/uploads/salak-pondoh-jualsalakid.jpg" },
+            { id: 38, name: "Semangka Merah Tanpa Biji", price: 35000, category: "buah", weight: "1 Bulat", type: "Buah Segar", exp: "10 Hari", pkg: "Tali Pengikat", img: "https://asset.kompas.com/crops/Kj8-z0Kr6gE3jPscPZlrPkQFMgM=/100x67:900x600/1200x800/data/photo/2022/09/15/6322e480e5d96.jpg" },
+            { id: 39, name: "Buah Naga Merah", price: 24000, category: "buah", weight: "1 kg", type: "Buah Segar", exp: "8 Hari", pkg: "Plastik Satuan", img: "https://www.rsbudimedika.com/wp-content/uploads/2023/04/20230430_175812_0000.png" },
+            { id: 40, name: "Stroberi Ciwidey Pack", price: 25000, category: "buah", weight: "250 gram", type: "Buah Segar", exp: "2 Hari", pkg: "Kotak Mika", img: "https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/049852d1-926e-4527-b521-a6db45cf4ff5_IMG_20201217_095437_617.jpg" },
+            { id: 41, name: "Durian Medan Jatuhan", price: 85000, category: "buah", weight: "1 Buah", type: "Buah Eksotis", exp: "5 Hari", pkg: "Ikat Tali Rafia", img: "https://niagatani.id/uploads/all/UiJJxNYR5ANtwGrvMREYWRQYgyigxIWc1wx0xv8n.jpg" },
+            
+            { id: 42, name: "Daging Sapi Lokal Segar", price: 130000, category: "protein", weight: "1 kg", type: "Daging Sapi", exp: "1 Hari", pkg: "Vacuum Packed", img: "https://image1ws.indotrading.com/s3/productimages/webp/co268847/p1381738/w600-h600/143038ef-b987-49d3-aad9-d630e549c281.jpg" },
+            { id: 45, name: "Daging Sapi Giling Premium", price: 140000, category: "protein", weight: "1 kg", type: "Daging Sapi", exp: "1 Hari", pkg: "Vacuum Packed", img: "https://nourishindonesia.com/image/cache/catalog/5329-900x900.jpg" },
+            { id: 46, name: "Daging Sengkel / Pasir Sapi", price: 125000, category: "protein", weight: "1 kg", type: "Daging Sapi", exp: "1 Hari", pkg: "Mika Seal", img: "https://i0.wp.com/raisa.aeonstore.id/wp-content/uploads/2023/04/615938.jpg?fit=800%2C800&ssl=1" },
+            { id: 43, name: "Ayam Potong Broiler Segar", price: 38000, category: "protein", weight: "1 Ekor", type: "Unggas Protein", exp: "1 Hari", pkg: "Kantong Plastik", img: "https://image.astronauts.cloud/product-images/2024/12/ayamutuh_ae270fca-101e-48bb-9db2-d4669b4a2fd5_900x897.jpg" },
+            { id: 47, name: "Ayam Kampung Asli", price: 75000, category: "protein", weight: "1 Ekor", type: "Unggas Protein", exp: "2 Hari", pkg: "Plastik Tebal", img: "https://pekanbarufreshmarket.com/wp-content/uploads/2023/02/Ayam-kampung.jpeg" },
+            { id: 48, name: "Fillet Dada Ayam Tanpa Kulit", price: 55000, category: "protein", weight: "1 kg", type: "Unggas Protein", exp: "1 Hari", pkg: "Vacuum Pack", img: "https://pasarbadung.com/wp-content/uploads/2025/05/8b5da32a-5dc1-4cee-8b77-2aa7778fac85.jpeg" },
+            { id: 44, name: "Ikan Kembung Banjar Fresh", price: 42000, category: "protein", weight: "1 kg", type: "Ikan Laut", exp: "1 Hari", pkg: "Mika Tabur Es", img: "https://www.shutterstock.com/shutterstock/photos/2087099593/display_1500/stock-photo-fresh-banjar-mackerel-fish-or-ikan-kembung-banjar-displayed-on-ice-in-a-local-supermarket-2087099593.jpg" },
+            { id: 49, name: "Udang Kelong Laut Besar", price: 95000, category: "protein", weight: "1 kg", type: "Seafood", exp: "1 Hari", pkg: "Kotak Styrofoam", img: "https://homemadeindonesia.com/apihmi/images/datatoko/KF17F30B9EB_brg16939.jpg" },
+            { id: 50, name: "Ikan Gurami Segar", price: 48000, category: "protein", weight: "1 kg", type: "Ikan Air Tawar", exp: "1 Hari", pkg: "Plastik Oksigen", img: "https://fpk.unair.ac.id/wp-content/uploads/2024/06/Teknik-Pemijahan-Alami-Ikan-Gurame-Strain-Bastar-Osphronemus-Gouramy-Pada-Kolam-Semi-Intensif-Di-Bpbiat-Muntilan-Magelang-Jawa-Tengah.jpg" },
+            { id: 51, name: "Fillet Salmon Fresh", price: 280000, category: "protein", weight: "1 kg", type: "Seafood Premium", exp: "2 Hari", pkg: "Vacuum Packed", img: "https://i0.wp.com/raisa.aeonstore.id/wp-content/uploads/2024/02/717199.jpg?fit=2835%2C2835&ssl=1" },
+            { id: 52, name: "Ikan Kakap Merah Segar", price: 78000, category: "protein", weight: "1 kg", type: "Ikan Laut", exp: "1 Hari", pkg: "Plastik Lapis Es", img: "https://pasarbadung.com/wp-content/uploads/2025/05/ikan-kakap.jpg" }
+        ];
+
+        let cart = [];
+
+        function initProductGrid() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = "";
+            productsData.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "product-card bg-white rounded-2xl p-3 border border-slate-100 shadow-xs flex flex-col justify-between hover:shadow-md transition text-slate-700";
+                card.setAttribute('data-name', p.name.toLowerCase());
+                card.setAttribute('data-category', p.category);
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="relative w-full h-28 bg-slate-100 rounded-xl overflow-hidden">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                            <div class="absolute top-1 left-1 bg-blue-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded uppercase shadow-xs">${p.type}</div>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm tracking-tight leading-tight line-clamp-2 h-8">${p.name}</h4>
+                            <div class="bg-slate-50 rounded-lg p-2 text-[10px] text-slate-500 space-y-0.5 leading-none">
+                                <div>Berat: ${p.weight}</div>
+                                <div>Exp: ${p.exp}</div>
+                                <div>Kemasan: ${p.pkg}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-50 flex items-center justify-between">
+                        <div class="text-xs font-bold text-blue-700">Rp${p.price.toLocaleString('id-ID')}</div>
+                        <button onclick="addToCart(${p.id})" class="bg-blue-900 hover:bg-blue-800 text-white px-2 py-1.5 rounded-lg text-[10px] font-bold shadow transition cursor-pointer">+ Keranjang</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat) {
+            const btns = document.querySelectorAll('.cat-btn');
+            btns.forEach(b => b.classList.replace('bg-blue-600', 'bg-slate-100'));
+            btns.forEach(b => b.classList.contains('bg-blue-600') ? null : b.classList.add('text-slate-600'));
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            event.target.classList.add('bg-blue-600', 'text-white');
+
+            document.querySelectorAll('.product-card').forEach(c => {
+                if(cat === 'semua' || c.getAttribute('data-category') === cat) {
+                    c.style.display = 'flex';
+                } else {
+                    c.style.display = 'none';
+                }
+            });
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('search-bar').value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(c => {
+                c.style.display = c.getAttribute('data-name').includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function addToCart(id) {
+            const prod = productsData.find(p => p.id === id);
+            const exist = cart.find(item => item.id === id);
+            if(exist) exist.qty += 1; else cart.push({ ...prod, qty: 1 });
+            document.getElementById('cart-count').innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+            alert(`"${prod.name}" masuk keranjang!`);
+        }
+
+        function openCartModal() {
+            const list = document.getElementById('cart-items-list');
+            document.getElementById('cart-modal').classList.remove('hidden');
+            if(cart.length === 0) {
+                list.innerHTML = `<p class="text-slate-400 text-xs text-center py-4">Keranjang masih kosong.</p>`;
+                document.getElementById('cart-subtotal').innerText = "Rp0";
+                return;
+            }
+            list.innerHTML = "";
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += (item.price * item.qty);
+                const d = document.createElement('div');
+                d.className = "flex justify-between items-center bg-slate-50 p-2 rounded-xl text-xs text-slate-700";
+                d.innerHTML = `<div><span class="font-bold block">${item.name}</span><span class="text-slate-400 text-[10px]">${item.weight} &times; ${item.qty}</span></div><div class="font-bold">Rp${(item.price * item.qty).toLocaleString('id-ID')}</div>`;
+                list.appendChild(d);
+            });
+            document.getElementById('cart-subtotal').innerText = `Rp${subtotal.toLocaleString('id-ID')}`;
+        }
+
+        function closeCartModal() { document.getElementById('cart-modal').classList.add('hidden'); }
+
+        function selectPayment(type, el) {
+            document.querySelectorAll('.pay-option').forEach(o => o.className = "pay-option border border-slate-200 rounded-xl p-2 flex items-center space-x-2 cursor-pointer hover:border-blue-500 transition");
+            el.className = "pay-option border-2 border-blue-600 bg-blue-50/50 rounded-xl p-2 flex items-center space-x-2 cursor-pointer transition shadow-xs";
+            document.getElementById('selected-payment-method').value = type;
+        }
+
+        function submitFinalCheckout() {
+            const addr = document.getElementById('checkout-address').value;
+            const ph = document.getElementById('checkout-phone').value;
+            const pay = document.getElementById('selected-payment-method').value;
+            const ship = document.querySelector('input[name="shipping_opt"]:checked').value;
+            const est = document.getElementById('checkout-estimation').value; // Get estimation value
+
+            if(cart.length === 0 || !pay || !addr || !ph) {
+                alert("Mohon lengkapi item belanja, opsi klik metode pembayaran, alamat pengantaran, dan no handphone!");
+                return;
+            }
+            alert(`Pesanan Diproses!\n\nKurir: ${ship}\nEstimasi Waktu: ${est}\nBayar via: ${pay.toUpperCase()}\nStatus: Siap Dikirim Sesuai Jadwal.`);
+            cart = [];
+            document.getElementById('cart-count').innerText = "0";
+            closeCartModal();
+        }
+
+        function handleFormTitip(e) {
+            e.preventDefault();
+            const nm = document.getElementById('titip-nama').value;
+            const pr = document.getElementById('titip-produk').value;
+            const br = document.getElementById('titip-berat').value;
+            const lm = document.getElementById('titip-lama').value;
+
+            const table = document.getElementById('table-monitoring');
+            const tr = document.createElement('tr');
+            tr.className = "border-b border-slate-100";
+            const dot = parseInt(lm) <= 3 ? "🔴" : "🟢";
+            tr.innerHTML = `<td class="py-2 px-3 font-semibold">${pr} (${nm})</td><td class="py-2 px-3 text-slate-500">${br} kg</td><td class="py-2 px-3 font-bold ${parseInt(lm) <= 3 ? 'text-rose-600':'text-slate-500'}">${lm} hari</td><td class="py-2 px-3 text-center text-base">${dot}</td>`;
+            table.insertBefore(tr, table.firstChild);
+            alert(`Sukses mencatat ${pr} milik ${nm} ke dalam log sistem.`);
+            e.target.reset();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.className = "nav-btn px-3 py-2 rounded-lg transition text-blue-200 hover:text-white hover:bg-blue-800");
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if(activeBtn) activeBtn.className = "nav-btn px-3 py-2 rounded-lg transition text-white bg-blue-800 shadow-inner";
+        }
+
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+        function initMarketChart() {
+            const ctx = document.getElementById('marketChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
+            datasets: [
+                        {
+                            label: 'Daging Sapi (per Kg)',
+                            data: [128000, 129000, 130000, 130000, 132000, 135000, 130000],
+                            borderColor: '#e11d48',
+                            backgroundColor: 'rgba(225, 29, 72, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Cabai Rawit (per Kg)',
+                            data: [65000, 68000, 72000, 70000, 74000, 78000, 72000],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Ikan Kembung (per Kg)',
+                            data: [40000, 41000, 42000, 39000, 43000, 45000, 42000],
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 10 } } }
+                    },
+                    scales: {
+                        y: { ticks: { font: { size: 9 } }, grid: { color: '#f1f5f9' } },
+                        x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        window.onload = function() { 
+            initProductGrid(); 
+            initMarketChart();
+            switchTab('beranda'); 
+        };
+    </script>
+</body>
+</html>
